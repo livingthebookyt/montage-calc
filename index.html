@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3d3e">
+<title>حاسبة المونتاج والدستورشن</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مونتاج">
+<style>
+  :root{
+    --bg:#f4f6f5; --card:#ffffff; --ink:#12211f; --muted:#5d6f6c;
+    --line:#dfe6e4; --accent:#0f3d3e; --accent2:#1d7a6f;
+    --warn:#b3261e; --warnbg:#fdecea; --ok:#1d7a6f; --okbg:#e8f4f1;
+    --radius:16px; --shadow:0 1px 2px rgba(16,40,38,.06),0 8px 24px rgba(16,40,38,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.65; -webkit-text-size-adjust:100%;
+    padding:20px 14px 48px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  header{margin-bottom:18px}
+  h1{font-size:1.5rem;line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:0}
+  .sub{color:var(--muted);font-size:.92rem;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+  h2{font-size:1.02rem;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;flex:0 0 auto}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+  input,select{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+    font-size:1rem;font-family:inherit;color:var(--ink);background:#fbfcfc;
+    direction:ltr;text-align:right;
+  }
+  input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px;border-color:transparent;background:#fff}
+  select{direction:rtl;text-align:right}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.results{grid-template-columns:1fr}}
+  .res{background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .res .k{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:2px}
+  .res .v{font-size:1.6rem;font-weight:800;letter-spacing:-.5px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .res .v small{font-size:.8rem;font-weight:600;color:var(--muted);margin-inline-start:4px}
+  .res.hero{background:var(--accent);border-color:var(--accent)}
+  .res.hero .k{color:#bcd8d3}
+  .res.hero .v{color:#fff;font-size:2.1rem}
+  .res.hero .v small{color:#a9cbc5}
+  .res .note{font-size:.78rem;color:var(--muted);margin-top:6px}
+  .res.hero .note{color:#a9cbc5}
+  .warn{background:var(--warnbg);border:1px solid #f3c3be;color:var(--warn);border-radius:12px;padding:11px 13px;font-size:.9rem;font-weight:600;margin-top:10px;line-height:1.6}
+  .warn b{direction:ltr;display:inline-block}
+  .ok{background:var(--okbg);border:1px solid #bfe0d8;color:#125c53;border-radius:12px;padding:11px 13px;font-size:.9rem;font-weight:600;margin-top:10px}
+  button{
+    font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;
+    border-radius:11px;padding:11px 16px;border:1px solid transparent;
+    background:var(--accent2);color:#fff;transition:transform .05s ease,opacity .15s;
+  }
+  button:active{transform:translateY(1px)}
+  button.ghost{background:#fff;color:var(--accent);border-color:var(--line)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  #preview{width:100%;background:#fbfcfc;border:1px solid var(--line);border-radius:12px;margin-top:4px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:8px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+  footer{color:var(--muted);font-size:.8rem;line-height:1.8;margin-top:6px}
+  .hint code{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#eef2f1;padding:1px 5px;border-radius:5px;font-size:.78rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+  footer code{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;background:#eef2f1;padding:6px 8px;border-radius:6px;font-size:.76rem;line-height:1.5;font-family:ui-monospace,Menlo,Consolas,monospace;margin:5px 0;overflow-wrap:anywhere;white-space:normal}
+  .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+  .toast.show{opacity:1}
+  .toast span{background:#12211f;color:#fff;padding:9px 16px;border-radius:999px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>حاسبة المونتاج والدستورشن</h1>
+    <p class="sub">تحسب الليبلات حوالين السلندر وعرض المونتاج ونسبة الدستورشن من ريبیت واحد. بتشتغل من غير نت.</p>
+  </header>
+
+  <section class="card">
+    <h2><span class="n">١</span> المدخلات</h2>
+    <div class="grid">
+      <div>
+        <label for="repeat">طول الريبیت / محيط السلندر (مم)</label>
+        <input id="repeat" type="number" inputmode="decimal" step="0.01" min="0" value="252">
+      </div>
+      <div>
+        <label for="maxwidth">أقصى عرض ويب أو بلاتة (مم)</label>
+        <input id="maxwidth" type="number" inputmode="decimal" step="0.01" min="0" value="330">
+      </div>
+      <div>
+        <label for="h">طول الليبل في اتجاه الدوران (مم)</label>
+        <input id="h" type="number" inputmode="decimal" step="0.01" min="0" value="60">
+      </div>
+      <div>
+        <label for="w">عرض الليبل (مم)</label>
+        <input id="w" type="number" inputmode="decimal" step="0.01" min="0" value="90">
+      </div>
+      <div>
+        <label for="gapAround">الجاب في اتجاه الدوران (مم)</label>
+        <input id="gapAround" type="number" inputmode="decimal" step="0.01" min="0" value="3">
+      </div>
+      <div>
+        <label for="gapAcross">الجاب في اتجاه العرض (مم)</label>
+        <input id="gapAcross" type="number" inputmode="decimal" step="0.01" min="0" value="3">
+      </div>
+      <div>
+        <label for="plate">تخانة البلاتة</label>
+        <select id="plate">
+          <option value="1.14">١.١٤ مم — K = 6.72</option>
+          <option value="1.70" selected>١.٧٠ مم — K = 9.89</option>
+          <option value="2.54">٢.٥٤ مم — K = 15.17</option>
+          <option value="2.84">٢.٨٤ مم — K = 16.96</option>
+          <option value="manual">تخانة تانية (K بالصيغة)</option>
+        </select>
+      </div>
+      <div id="manualWrap" style="display:none">
+        <label for="manualT">التخانة (مم)</label>
+        <input id="manualT" type="number" inputmode="decimal" step="0.01" min="0" value="1.7">
+        <div class="hint"><code dir="ltr">K = 2 × 3.14159 × (t − 0.13)</code> حيث t هي التخانة</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">٢</span> النتائج</h2>
+    <div class="results">
+      <div class="res hero">
+        <div class="k">نسبة الدستورشن (معامل القياس)</div>
+        <div class="v" id="oDist">—<small>%</small></div>
+        <div class="note" id="oDistNote">—</div>
+      </div>
+      <div class="res">
+        <div class="k">طول المونتاج الفعلي</div>
+        <div class="v" id="oMont"><small>مم</small></div>
+        <div class="note" id="oMontNote">—</div>
+      </div>
+      <div class="res">
+        <div class="k">الليبلات حوالين السلندر</div>
+        <div class="v" id="oAround">—</div>
+        <div class="note">Around</div>
+      </div>
+      <div class="res">
+        <div class="k">الليبلات في العرض</div>
+        <div class="v" id="oAcross">—</div>
+        <div class="note">Across</div>
+      </div>
+      <div class="res">
+        <div class="k">إجمالي عرض المونتاج</div>
+        <div class="v" id="oWidth"><small>مم</small></div>
+        <div class="note" id="oWidthNote">—</div>
+      </div>
+      <div class="res">
+        <div class="k">إجمالي الليبلات في الدورة</div>
+        <div class="v" id="oTotal">—</div>
+        <div class="note">Around × Across</div>
+      </div>
+      <div class="res">
+        <div class="k">طول الريبیت بعد الدستورشن</div>
+        <div class="v" id="oDistLen"><small>مم</small></div>
+        <div class="note" id="oK">—</div>
+      </div>
+      <div class="res">
+        <div class="k">الجاب المثالي في اتجاه الدوران</div>
+        <div class="v" id="oIdealGap"><small>مم</small></div>
+        <div class="note">لو محتاج تعدّل الجاب بدل المقاس</div>
+      </div>
+    </div>
+    <div id="alerts"></div>
+    <div class="actions">
+      <button id="copyDist" type="button">نسخ نسبة الدستورشن</button>
+      <button id="copyAll" class="ghost" type="button">نسخ كل النتائج</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">٣</span> شكل المونتاج</h2>
+    <canvas id="preview" width="1400" height="900" aria-label="رسم توضيحي لتوزيع الليبلات"></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:#1d7a6f"></i>ليبل</span>
+      <span><i class="dot" style="background:#dfe6e4"></i>جاب</span>
+      <span>اتجاه الدوران: من فوق لتحت</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>قيمة K بتاعة كل تخانة جاية من جدول مورد البلاتة اللي بتشتغل بيه. الخيار اليدوي بيحسبها من الصيغة اللي تحت، حيث t هي التخانة بالمليمتر. الفرق بين الاتنين بسيط في التخانات الكبيرة وبيبان أكتر في ١.١٤ مم، فلو الشغل على تخانة معينة استخدم رقم الجدول بتاعها.</p>
+    <code>K (يدوي) = 2 × 3.14159 × (t − 0.13)</code>
+    <code>around = floor(repeat ÷ (height + gap around))</code>
+    <code>across = floor((max width + gap across) ÷ (label width + gap across))</code>
+    <code>distortion % = (1 − K ÷ repeat) × 100</code>
+    <code>distorted repeat = repeat × distortion ÷ 100</code>
+    <p>كل الأرقام بالمليمتر.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"><span id="toastText">تم النسخ</span></div>
+
+<script>
+(function(){
+  "use strict";
+  var K_TABLE = { "1.14": 6.72, "1.70": 9.89, "2.54": 15.17, "2.84": 16.96 };
+  var PI2 = 2 * 3.14159;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function num(id, fallback){
+    var v = parseFloat($(id).value);
+    return isFinite(v) ? v : fallback;
+  }
+  function fmt(n, d){
+    if (!isFinite(n)) return "—";
+    return n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function currentK(){
+    var sel = $("plate").value;
+    if (sel === "manual"){
+      var t = num("manualT", 0);
+      return { k: PI2 * (t - 0.13), source: "manual", thickness: t };
+    }
+    return { k: K_TABLE[sel], source: "table", thickness: parseFloat(sel) };
+  }
+
+  function calc(){
+    var repeat = num("repeat", 0);
+    var maxW = num("maxwidth", 0);
+    var h = num("h", 0);
+    var w = num("w", 0);
+    var ga = num("gapAround", 0);
+    var gx = num("gapAcross", 0);
+    var kk = currentK();
+
+    var pitch = h + ga;
+    var around = pitch > 0 ? Math.floor(repeat / pitch) : 0;
+    var montageLen = around * pitch;
+    var across = (w + gx) > 0 ? Math.floor((maxW + gx) / (w + gx)) : 0;
+    var montageW = across > 0 ? (across * w + (across - 1) * gx) : 0;
+    var total = Math.max(0, around) * Math.max(0, across);
+    var dist = repeat > 0 ? (1 - (kk.k / repeat)) * 100 : NaN;
+    var distLen = repeat * (dist / 100);
+    var idealGap = around > 0 ? (repeat / around) - h : NaN;
+
+    return {
+      repeat: repeat, maxW: maxW, h: h, w: w, ga: ga, gx: gx,
+      k: kk, pitch: pitch, around: around, montageLen: montageLen,
+      across: across, montageW: montageW, total: total,
+      dist: dist, distLen: distLen, idealGap: idealGap,
+      diff: repeat - montageLen
+    };
+  }
+
+  function render(){
+    var r = calc();
+    $("manualWrap").style.display = $("plate").value === "manual" ? "" : "none";
+
+    $("oDist").innerHTML = fmt(r.dist, 3) + "<small>%</small>";
+    $("oDistNote").textContent = isFinite(r.dist)
+      ? "تقصير " + fmt(100 - r.dist, 3) + "% في اتجاه الدوران"
+      : "—";
+
+    $("oMont").innerHTML = fmt(r.montageLen, 2) + "<small>مم</small>";
+    $("oMontNote").textContent = Math.abs(r.diff) < 0.005
+      ? "مطابق للريبیت"
+      : "الفرق " + fmt(r.diff, 2) + " مم";
+
+    $("oAround").textContent = r.around > 0 ? r.around : "—";
+    $("oAcross").textContent = r.across > 0 ? r.across : "—";
+
+    $("oWidth").innerHTML = fmt(r.montageW, 2) + "<small>مم</small>";
+    $("oWidthNote").textContent = r.montageW > r.maxW
+      ? "أكبر من العرض المسموح"
+      : "من أصل " + fmt(r.maxW, 0) + " مم";
+
+    $("oTotal").textContent = r.total > 0 ? r.total : "—";
+
+    $("oDistLen").innerHTML = fmt(r.distLen, 2) + "<small>مم</small>";
+    $("oK").textContent = "K = " + fmt(r.k.k, 2) + (r.k.source === "table" ? " (جدول المورد)" : " (من الصيغة)");
+
+    $("oIdealGap").innerHTML = isFinite(r.idealGap) ? fmt(r.idealGap, 2) + "<small>مم</small>" : "—";
+
+    var alerts = [];
+    if (r.repeat > 0 && r.pitch > 0 && r.around < 1){
+      alerts.push('<div class="warn">الريبیت أصغر من طول الليبل + الجاب. لازم السلندر يكون أكبر من <b>' + fmt(r.pitch, 2) + '</b> مم.</div>');
+    }
+    if (r.around >= 1 && Math.abs(r.diff) >= 0.005){
+      alerts.push('<div class="warn">المونتاج مش مطابق للريبیت: الناقص <b>' + fmt(r.diff, 2) + '</b> مم. يا إما الجاب في اتجاه الدوران يبقى <b>' + fmt(r.idealGap, 2) + '</b> مم، يا إما تختار سلندر تاني.</div>');
+    }
+    if (r.around >= 1 && Math.abs(r.diff) < 0.005){
+      alerts.push('<div class="ok">المونتاج مطابق للريبیت: ' + r.around + ' حوالين × ' + r.pitch.toFixed(2) + ' مم = ' + fmt(r.montageLen, 2) + ' مم.</div>');
+    }
+    if (r.across < 1){
+      alerts.push('<div class="warn">عرض الليبل أكبر من العرض المسموح. مفيش ليبل في العرض.</div>');
+    } else if (r.montageW > r.maxW){
+      alerts.push('<div class="warn">عرض المونتاج أكبر من العرض المسموح.</div>');
+    }
+    $("alerts").innerHTML = alerts.join("");
+
+    draw(r);
+    return r;
+  }
+
+  function draw(r){
+    var cv = $("preview");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = cv.clientWidth || 700;
+    var cssH = Math.round(cssW * 0.62);
+    cv.width = Math.round(cssW * dpr);
+    cv.height = Math.round(cssH * dpr);
+    cv.style.height = cssH + "px";
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    var pad = Math.max(58, Math.round(cssW * 0.14));
+    if (!(r.around >= 1) || !(r.across >= 1) || !(r.montageW > 0) || !(r.montageLen > 0)){
+      ctx.fillStyle = "#5d6f6c";
+      ctx.font = "600 15px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("اكمل المدخلات عشان يظهر الشكل", cssW / 2, cssH / 2);
+      return;
+    }
+
+    var availW = cssW - pad * 2;
+    var availH = cssH - pad * 2;
+    var s = Math.min(availW / r.montageW, availH / r.montageLen);
+    var drawW = r.montageW * s;
+    var drawH = r.montageLen * s;
+    var x0 = pad + (availW - drawW) / 2;
+    var y0 = pad + (availH - drawH) / 2;
+
+    ctx.fillStyle = "#eef2f1";
+    ctx.fillRect(x0, y0, drawW, drawH);
+
+    for (var row = 0; row < r.around; row++){
+      for (var col = 0; col < r.across; col++){
+        var lx = x0 + col * (r.w + r.gx) * s;
+        var ly = y0 + row * (r.h + r.ga) * s;
+        var lw = r.w * s;
+        var lh = r.h * s;
+        ctx.fillStyle = "#1d7a6f";
+        ctx.fillRect(lx, ly, lw, lh);
+        ctx.strokeStyle = "#0f3d3e";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lx + 0.5, ly + 0.5, Math.max(0, lw - 1), Math.max(0, lh - 1));
+        if (lw > 34 && lh > 18){
+          ctx.fillStyle = "rgba(255,255,255,.92)";
+          ctx.font = "700 " + Math.min(13, Math.max(9, lh / 3.4)) + "px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(row * r.across + col + 1), lx + lw / 2, ly + lh / 2);
+        }
+      }
+    }
+
+    ctx.strokeStyle = "#0f3d3e";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.strokeRect(x0, y0, drawW, drawH);
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#12211f";
+    ctx.font = "700 12px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("العرض " + r.montageW.toFixed(1) + " مم · " + r.across + " في العرض", x0 + drawW / 2, y0 + drawH + 26);
+
+    ctx.save();
+    ctx.translate(x0 - 18, y0 + drawH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillText("الطول " + r.montageLen.toFixed(1) + " مم · " + r.around + " حوالين", 0, 0);
+    ctx.restore();
+  }
+
+  function toast(msg){
+    $("toastText").textContent = msg;
+    var t = $("toast");
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("show"); }, 1600);
+  }
+
+  function copy(text, msg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(msg); }, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(msg); } catch (e) { toast("مش قادر أنسخ، انسخ من النتيجة"); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $("copyDist").addEventListener("click", function(){
+    var r = render();
+    if (!isFinite(r.dist)) { toast("اكمل المدخلات الأول"); return; }
+    copy(r.dist.toFixed(3), "تم نسخ " + r.dist.toFixed(3) + "%");
+  });
+
+  $("copyAll").addEventListener("click", function(){
+    var r = render();
+    var lines = [
+      "ريبیت: " + r.repeat.toFixed(2) + " مم",
+      "طول الليبل: " + r.h.toFixed(2) + " مم — عرض الليبل: " + r.w.toFixed(2) + " مم",
+      "جاب دوران: " + r.ga.toFixed(2) + " مم — جاب عرض: " + r.gx.toFixed(2) + " مم",
+      "K: " + r.k.k.toFixed(2) + (r.k.source === "table" ? " (جدول)" : " (صيغة)"),
+      "Around: " + r.around + " — Across: " + r.across + " — الإجمالي: " + r.total,
+      "طول المونتاج: " + r.montageLen.toFixed(2) + " مم" + (Math.abs(r.diff) < 0.005 ? " (مطابق)" : " — الفرق " + r.diff.toFixed(2) + " مم، الجاب المثالي " + r.idealGap.toFixed(2) + " مم"),
+      "عرض المونتاج: " + r.montageW.toFixed(2) + " مم",
+      "الدستورشن: " + r.dist.toFixed(3) + "% (تقصير " + (100 - r.dist).toFixed(3) + "%)",
+      "الريبیت بعد الدستورشن: " + r.distLen.toFixed(2) + " مم"
+    ];
+    copy(lines.join("\n"), "تم نسخ كل النتائج");
+  });
+
+  ["repeat","maxwidth","h","w","gapAround","gapAcross","plate","manualT"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+
+  window.addEventListener("resize", function(){ draw(calc()); });
+
+  render();
+
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
