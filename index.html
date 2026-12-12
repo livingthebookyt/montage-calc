@@ -76,16 +76,39 @@
   .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
   .toast.show{opacity:1}
   .toast span{background:#12211f;color:#fff;padding:9px 16px;border-radius:999px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow)}
+
+  .tabs{display:flex;gap:6px;background:#e7ecea;border-radius:14px;padding:5px;margin-bottom:16px}
+  .tabs a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px 8px;border-radius:10px}
+  .tabs a.on{background:#fff;color:var(--accent);box-shadow:0 1px 2px rgba(16,40,38,.10)}
+  .lesson h3{font-size:1.05rem;margin:0 0 8px;line-height:1.5}
+  .badge{display:inline-block;font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;margin:0 0 10px}
+  .badge.chan{background:#e3f1ee;color:#125c53}
+  .badge.out{background:#eef0f0;color:#5d6f6c}
+  .lesson p{margin:0 0 10px;font-size:.95rem;line-height:1.8}
+  .lesson code.calc{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;background:#f2f5f4;padding:8px 10px;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;margin:6px 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .lesson .rule{background:#f2f8f6;border-inline-start:3px solid var(--accent2);padding:9px 12px;border-radius:8px;font-weight:600}
+  .lesson .mistake{background:#fdf3f2;border-inline-start:3px solid #d4786f;padding:9px 12px;border-radius:8px;font-weight:600;color:#7a2c25}
+  .ref-block code{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;background:#f2f5f4;padding:8px 10px;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;margin-bottom:6px;overflow-wrap:anywhere}
+  .sym > div, .ref-table .rt{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .sym b, .ref-table b{flex:0 0 34%;color:var(--accent);direction:ltr;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+  .ref-table .rt b{flex:0 0 38%}
+  .sym span, .ref-table span{flex:1;color:var(--ink);line-height:1.7}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>حاسبة المونتاج والدستورشن</h1>
-    <p class="sub">تحسب الليبلات حوالين السلندر وعرض المونتاج ونسبة الدستورشن من ريبیت واحد. بتشتغل من غير نت.</p>
+    <h1>المونتاج والدستورشن</h1>
+    <p class="sub">حاسبة الريبیت والمونتاج والدستورشن، ودروس البريبريس، ومرجع للصيغ. بتشتغل من غير نت.</p>
   </header>
 
-  <section class="card">
+  <nav class="tabs" aria-label="أقسام التطبيق">
+    <a href="#calc" data-tab="calc">الحاسبة</a>
+    <a href="#lessons" data-tab="lessons">الدروس</a>
+    <a href="#ref" data-tab="ref">المرجع</a>
+  </nav>
+
+  <section class="card view-calc">
     <h2><span class="n">١</span> المدخلات</h2>
     <div class="grid">
       <div>
@@ -130,7 +153,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card view-calc">
     <h2><span class="n">٢</span> النتائج</h2>
     <div class="results">
       <div class="res hero">
@@ -182,7 +205,7 @@
     <p class="hint" style="margin-top:8px">الزرار بينسخ <b>معامل القياس</b> (مثال 96.075)، مش نسبة التقصير (3.925). لو السوفتوير بيطلب نسبة تقصير، خد الرقم الصغير اللي تحت النتيجة.</p>
   </section>
 
-  <section class="card">
+  <section class="card view-calc">
     <h2><span class="n">٣</span> شكل المونتاج</h2>
     <canvas id="preview" width="1400" height="900" aria-label="رسم توضيحي لتوزيع الليبلات"></canvas>
     <div class="legend">
@@ -191,6 +214,210 @@
       <span>اتجاه الدوران: من فوق لتحت</span>
     </div>
   </section>
+
+  <div class="view-lessons">
+    <section class="card">
+      <h2><span class="n">١</span> الدروس</h2>
+      <p class="sub">كل درس فيه القاعدة العملية والغلطة اللي بتتكرر. العلامة تحت عنوان الدرس بتقول الشرح ده جاي منين: من القناة، ولا من مصادر منشورة برّه القناة.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>أساسيات الفليكسو، وإنت واقف فين فيها</h3>
+      <p class="badge chan">الموضوع في القناة · الشرح من مصادر منشورة</p>
+      <p>الفليكسو طباعة بالريليف: الحبر بيتنقل من أنيلوكس للبلاتة البارزة، والبلاتة بتلمس المادة. يعني فيه طبقتين بينهم حبر، وكل طبقة ليها تسامح. التسامح ده هو سبب وجود الترابنغ والـ distortion من الأول: الشغل مش بيطبع زي ما هو مرسوم، بيطبع بعد ما البلاتة تتمدد والماكينة تتحرك.</p>
+      <p>اللي يفرق معاك كفاينلايزر: إنت مش بترسم شكل، إنت بتجهز ملف بيتطبع على ماكينة ليها حدود. كل قرار في الملف (حجم خط، ترابنغ، عدد ألوان) هو قرار على حدود الماكينة.</p>
+      <p class="rule">القاعدة: قبل ما تبدأ، اعرف تخانة البلاتة والريبیت وعدد الألوان. دول اللي بيحددوا كل حاجة بعدهم.</p>
+      <p class="mistake">الغلطة: تجهز الملف على أساس إن اللي على الشاشة هو اللي هيطلع على الورق.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>الريبیت والسلندر</h3>
+      <p class="badge out">مش في القناة · من مصادر منشورة</p>
+      <p>الريبیت هو محيط سلندر الطباعة: طول الشغل في لفة واحدة. الـ pitch = طول الليبل في اتجاه الحركة + الجاب. عدد الليبلات حوالين السلندر = الريبیت ÷ الـ pitch، ولازم يطلع رقم صحيح، لأن كل لفة لازم تطلع مجموعة كاملة. لو الناتج كسر، القطع والطباعة بيزحوا مع كل لفة.</p>
+      <p>مثال: ليبل ٦٠ مم وجاب ٣ مم، يبقى الـ pitch ٦٣ مم.</p>
+      <code class="calc">250 ÷ 63 = 3.97 → rejected
+252 ÷ 63 = 4.00 → cylinder 252 mm
+gap 2.5 → pitch 62.5 × 4 = 250 mm</code>
+      <p>يعني سلندر ٢٥٠ مش هيمشي (٣.٩٧ حوالين)، وسلندر ٢٥٢ ماشي (٤ بالظبط). ولو المخزون فيه ٢٥٠ بس، عدّل الجاب لـ ٢.٥ فيبقى ٦٢.٥ × ٤ = ٢٥٠.</p>
+      <p class="rule">القاعدة: إنت مش بتقص سلندر، إنت بتظبط الـ pitch على السلندر الموجود.</p>
+      <p class="mistake">الغلطة: تنسى الجاب في الحساب، أو تختار محيط مش من مضاعفات الـ pitch.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>الدستورشن</h3>
+      <p class="badge chan">الموضوع في القناة · الشرح من مصادر منشورة</p>
+      <p>البلاتة مسطحة، ولما تتلف على السلندر سطحها العلوي بيمتد واللي تحت ثابت، فالملف لازم يكون أقصر في اتجاه الحركة. نسبة التقصير = (تخانة البلاتة − تخانة البوليستر) ÷ (الريبیت ÷ ٢π).</p>
+      <p>مثال: ريبیت ٢٥٢ مم وبلاتة ١.٧ مم.</p>
+      <code class="calc">252 ÷ 6.2832 = 40.10 mm
+(1.70 − 0.127) ÷ 40.10 = 3.92 %
+artwork length = 252 × 0.9608 = 242.1 mm</code>
+      <p>يعني التصميم يتقص ٣.٩٢٪ في اتجاه الحركة، والعرض ما يتغيرش.</p>
+      <p>Esko بيعملها مكانك لما تدخل التخانة والريبیت. اللي إنت كسبته إنك تراجع الرقم وتكتشف لو حد دخل تخانة غلط.</p>
+      <p class="rule">القاعدة: اتجاه واحد بس، والاتجاه هو حركة الويب.</p>
+      <p class="mistake">الغلطة: تطبق النسبة في العرض كمان، أو تستخدم نسبة محفوظة من شغل تاني من غير حساب.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>المونتاج</h3>
+      <p class="badge chan">الموضوع في القناة · الشرح من مصادر منشورة</p>
+      <p>المونتاج هو تحويل الليبل الواحد لملف بلاتة كامل: تكرار على طول السلندر (around) وعرض الويب (across)، مع الجابات والعلامات. السوفتوير بيكرر الليبل، بيطبق الدستورشن، بيضيف علامات التسجيل وبار الألوان وعلامة القطع، وبيطلع ملف لكل لون.</p>
+      <p>اللي بتوافق عليه: العدد صح، الـ pitch مطابق للداي، الدستورشن اتطبق مرة واحدة، مقاس البلاتة بيدخل السلندر، العلامات مش فوق عنصر مهم، والاتجاه صح.</p>
+      <p class="rule">القاعدة: راجع الـ pitch قبل المونتاج كله، لأن مونتاج بـ around مختلف عن الداي معناه قطع في نص الليبل.</p>
+      <p class="mistake">الغلطة: تسلم مونتاج من غير ما تقارنه بمخطط الداي.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>فصل الألوان</h3>
+      <p class="badge chan">الموضوع في القناة · الشرح من مصادر منشورة</p>
+      <p>كل بلاتة = لون واحد. الشغل بيبدأ بتحديد إيه سبوت وإيه process. السبوت بيتطبع بحبر جاهز وبيطلع ثابت من أول شيت، والـ process بيتبني من أربع ألوان وبيتأثر بالتراكم.</p>
+      <p>في الأدوية، اللون المؤسسي واللون اللي عليه نص قانوني بيتعملوا سبوت، لأن ثباتهم أهم من أي حاجة.</p>
+      <p class="rule">القاعدة: النص بلون واحد. النص الصغير ملوش بناء ٤ ألوان.</p>
+      <p class="mistake">الغلطة: تحول سبوت لـ CMYK من غير سبب، أو تبني نص أسود من ٤ ألوان.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>الترابنغ والـ overprint والـ staggering</h3>
+      <p class="badge chan">الموضوع في القناة · الشرح من مصادر منشورة</p>
+      <p>الترابنغ تداخل صغير بين لونين متجاورين عشان ما يبانش خط فاتح لو التسجيل اتحرك. FTA بتحدد للماكينات الضيقة tolerance حوالي ٠.٠١٥٦ بوصة = ٠.٤ مم، والممارسة اليومية عند مصانع الليبل ٠.١ إلى ٠.٢ مم.</p>
+      <p>الاتجاه: السبريد للون الأفتح تحت الغامق. النص السالب عليه holding line بعرض ضعف التسامح. والنص الأسود ١٠٠٪ K بيتعمل overprint.</p>
+      <p>الـ staggering حاجة تانية: إزاحة الشغل بين البلاتات عشان تقلل تراكم الحبر في نفس المكان، وهي في القناة كدرس لوحده.</p>
+      <p class="rule">القاعدة: ترابنغ زيادة بيعمل حواف متسخة، وترابنغ ناقص بيعمل خطوط فاتحة. الاتنين غلط.</p>
+      <p class="mistake">الغلطة: تعمل ترابنغ في كل حاجة من غير ما تبص على اتجاه الطباعة.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>زوايا الشاشة</h3>
+      <p class="badge chan">الموضوع في القناة · الشرح من مصادر منشورة</p>
+      <p>في الشغل النصفي (halftone) كل لون بيتطبع بزاوية مختلفة عشان النقط ما تعملش شكل متداخل باين. الزوايا بتتوزع على الألوان، والأسود بياخد زاوية قوية عشان يدارى التداخل.</p>
+      <p>زوايا الشاشة مش زي زاوية تركيب الليبل على العلبة؛ دي حاجة تانية خالص. لو حد في الشغل قال "زاوية" اسأله يقصد أنهي واحدة.</p>
+      <p class="rule">القاعدة: الشغل الفلات والسبوت مش محتاجين زوايا شاشة. الزوايا للشغل النصفي.</p>
+      <p class="mistake">الغلطة: تخلط بين زاوية الشاشة وزاوية ميل الليبل على العلبة.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>أقل حجم خط وأقل تخانة خط</h3>
+      <p class="badge out">مش في القناة · من مصادر منشورة</p>
+      <p>FTA (FIRST 5.0) للماكينات الضيقة: أقل حجم خط موجب ٤ pt سانس أو ٦ pt سيريف، وسالب ٦ pt سانس أو ٨ pt سيريف. أقل تخانة خط موجب ٠.١٣ مم وسالب ٠.٢٤٥ مم على الورق، و٠.١٠ و٠.٢٠ مم على الفليم.</p>
+      <p>وفي الأدوية التوجيه الأوروبي بيطلب ٧ pt على الليبل أو ارتفاع الحرف الصغير ١.٤ مم، ومسافة ٣ مم بين السطور. يعني السبيك بيطلب أكتر من قدرة الماكينة، والمساحة هي المشكلة الحقيقية.</p>
+      <p class="rule">القاعدة: الموجب بيتحمل أصغر من السالب. لو النص سالب، كبّره أو حوّله موجب.</p>
+      <p class="mistake">الغلطة: تصغّر الخط لحد ما يبقى تحت الحد القانوني عشان تلحق المساحة.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>الباركود والـ DataMatrix</h3>
+      <p class="badge out">مش في القناة · من مصادر منشورة</p>
+      <p>EAN-13: عرض الوحدة X = ٠.٣٣ مم عند ١٠٠٪، والحد الأدنى للتكبير ٨٠٪. الـ quiet zone على الأقل ١١ module شمال و٧ يمين. والجودة ١.٥ (C) على الأقل حسب ISO/IEC 15416.</p>
+      <p>GS1 DataMatrix للأدوية: X هدف ٠.٤٩٥ مم (الحد الأدنى ٠.٣٩٦ والأقصى ٠.٩٩)، quiet zone بعرض X من الأربع جهات، وجودة ١.٥ حسب ISO/IEC 15415. المحتوى: GTIN، الانتهاء، الباتش، السيريال.</p>
+      <p>البار ويدث ريديوشن عند مصانع الليبل حوالي −٤٠ ميكرون، و−٥٠ في اتجاه الريبیت لأن الحبر بيمدد في اتجاه الماكينة.</p>
+      <p class="rule">القاعدة: الكود بيتولد من سوفتوير باركود، وإنت بتسيب له مساحة وتحافظ على الـ quiet zone فاضية.</p>
+      <p class="mistake">الغلطة: ترسم الكود بالعين، أو تحط ورنيش أو خلفية فوق منطقة الكود.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>الكلاشيه والبلاتة</h3>
+      <p class="badge out">مش في القناة · من مصادر منشورة</p>
+      <p>في السوق المصري "كلاشيه" بتتقال على البلاتة اللي بتطبع، وبتتقال كمان على ختم معدني. في الفليكسو اللي إحنا فيه، المقصود البلاتة البوليمر اللي بتتحرق أو تتعرض للضوء، وتخانتها هي اللي بتدخل في حساب الدستورشن.</p>
+      <p>التخانات الشائعة في الليبل ١.١٤ مم و١.٧ مم (٠.٠٦٧ بوصة)، وفيه ٢.٥٤ و٢.٨٤ للشغل الأكبر. الشغل الأنعم بيحتاج بلاتة أرق وأقل ضغط.</p>
+      <p class="rule">القاعدة: أول سؤال قبل أي حساب: تخانة البلاتة كام؟ الرقم ده بيغيّر الدستورشن.</p>
+      <p class="mistake">الغلطة: تفترض تخانة من غير ما تسأل، وتطلع الطبعة أطول أو أقصر من المطلوب.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>ظهر العلبة (back cover)</h3>
+      <p class="badge out">مش في القناة · من مصادر منشورة</p>
+      <p>ظهر العلبة هو المكان اللي بيتجمع فيه النص الإجباري: الاستخدام، التحذيرات، السواغات، اسم صاحب التسويق، الباتش والانتهاء، ومكان الكود. في الأدوية الترتيب ده مش ذوق، هو مطلوب.</p>
+      <p>اللي بيفرق في التصميم: النص الإجباري لازم يبقى مقروء (٧ pt أو حرف صغير ١.٤ مم)، والكود ليه مساحة وquiet zone، والباتش والانتهاء لازم يكون عندهم مكان يتطبع فيه متغير، مش نص ثابت.</p>
+      <p class="rule">القاعدة: افصل في الملف بين النص الثابت والمناطق المتغيرة، عشان التعديل ما يبقاش إعادة تصميم.</p>
+      <p class="mistake">الغلطة: تحط النص الإجباري في خلفية ملوّنة أو فوق صورة، فيقل التباين.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>ليبل البليستر (الشريط)</h3>
+      <p class="badge out">مش في القناة · من مصادر منشورة</p>
+      <p>فويل البليستر بيتطبع على ألومنيوم، والمشكلة إن الألومنيوم مش بيشرب حبر، فالتغطية والتباين مختلفين عن الورق. توجيه المفوضية نفسه بيقول إن المعلومات لازم تفضل مع المستخدم لحد آخر قرص، وإن الباتش والانتهاء ممكن يكونوا على طرف الشريط، والأفضل على الطرفين لو ينفع.</p>
+      <p>عمليًا: خط أكبر، تباين أعلى، وتجنّب الخلفيات الغامقة اللي بتخلي النص غير مقروء على الفويل.</p>
+      <p class="rule">القاعدة: اتعامل مع الفويل كأنه بيطبع أفتح من الورق، وزود التباين.</p>
+      <p class="mistake">الغلطة: تصميم نسخة من الورق على الفويل بنفس الألوان والأحجام.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>الليبل على العلبة الأسطوانية والزاوية</h3>
+      <p class="badge out">مش في القناة · المصطلح محتاج توضيح</p>
+      <p>الليبل الملفوف على فيال أو أنبوبة بيتقفل على نفسه، فطول الليبل لازم يقل عن محيط العلبة شوية عشان يبقى فيه فرق بسيط بين الطرفين. المنطقة اللي بتشوفها وانت واقف قدام العلبة هي اللي بيتحط فيها الاسم والتركيز، والباقي بيلف.</p>
+      <p>كلمة "زاوية" هنا ممكن تعني حاجتين: زاوية ميل الليبل على العلبة (لو الليبل مش أفقي)، أو الزاوية اللي النص بيلف بيها حول العلبة. الاتنين مش نفس الحاجة، وأنا مش هخترع قاعدة لرقم مش متأكد منه.</p>
+      <p class="rule">القاعدة المؤكدة: قيس محيط العلبة، واتأكد إن طول الليبل أقل منه، وسيب فرق بسيط عند الطرفين.</p>
+      <p class="mistake">الغلطة: تحسب طول الليبل على المحيط بالظبط، فالطرفين يتلاقوا أو يتداخلوا.</p>
+    </section>
+
+    <section class="card lesson">
+      <h3>الأدوية: النص الإجباري والسيريال</h3>
+      <p class="badge out">مش في القناة · من مصادر منشورة</p>
+      <p>أوروبيًا (Directive 2001/83/EC مادة ٥٤): الاسم، التركيز، الشكل، السواغات، الاستخدام، التحذيرات، صاحب التسويق، الباتش، الانتهاء. والحاويات ١٠ مل أو أقل ليها حد أدنى مختصر.</p>
+      <p>ومن ٩ فبراير ٢٠١٩، أدوية الوصفة عليها unique identifier في DataMatrix + وسيلة ضد العبث (2016/161). ومصر عندها Track & Trace بهيئة الدواء، والـ UID هو السيريال والباتش والانتهاء attributes.</p>
+      <p class="rule">القاعدة: مساحة الكود جزء من التصميم من الأول، مش حاجة بتتضاف في الآخر.</p>
+      <p class="mistake">الغلطة: تسلّم ملف والكود لسه مش متحدد، فما فيش مساحة ولا quiet zone.</p>
+    </section>
+
+    <section class="card">
+      <h3>اللي القناة مش بتغطيه</h3>
+      <p>عشان يبقى واضح: القناة بتغطي أساسيات الفليكسو، المونتاج، الدستورشن، فصل الألوان، الترابنغ، الزوايا، والـ staggering. مش بتغطي الريبیت وحساب السلندر، الباركود والـ DataMatrix، الكلاشيه بالمعنى ده، ظهر العلبة، البليستر، ولا ليبل الأدوية بزاوية. الدروس اللي فوق عن المواضيع دي مكتوبة من مصادر منشورة ومعلّمة كده، مش من القناة.</p>
+      <p>وفي حاجة تانية لازم تتقال: القناة منشورة من غير ترجمة أو كابشن على أي فيديو، فمقدرتش أسحب نص كلامها. اللي جاي من القناة هو الموضوعات، والشرح من المصادر.</p>
+    </section>
+  </div>
+
+  <div class="view-ref">
+    <section class="card">
+      <h2><span class="n">١</span> الصيغ</h2>
+      <div class="ref-block">
+        <code>pitch = label height (machine direction) + gap around</code>
+        <code>around = floor(repeat ÷ pitch)</code>
+        <code>montage length = around × pitch</code>
+        <code>ideal gap around = (repeat ÷ around) − label height</code>
+        <code>across = floor((max web width + gap across) ÷ (label width + gap across))</code>
+        <code>montage width = across × label width + (across − 1) × gap across</code>
+        <code>distortion % = (1 − K ÷ repeat) × 100</code>
+        <code>reduction % = 100 − distortion %</code>
+        <code>distorted repeat = repeat × distortion ÷ 100 = repeat − K</code>
+        <code>K = 2 × 3.14159 × (plate thickness − 0.13)</code>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">٢</span> الرموز</h2>
+      <div class="sym">
+        <div><b>repeat</b><span>محيط سلندر الطباعة عند سطح البلاتة، بالمليمتر.</span></div>
+        <div><b>pitch</b><span>طول الليبل + الجاب في اتجاه حركة الويب.</span></div>
+        <div><b>around</b><span>عدد الليبلات على طول السلندر في اللفة.</span></div>
+        <div><b>across</b><span>عدد الليبلات في عرض الويب.</span></div>
+        <div><b>K</b><span>فرق الطول اللي بيتشال من التصميم في اتجاه الحركة، بالمليمتر.</span></div>
+        <div><b>plate thickness</b><span>تخانة البلاتة (١.١٤ / ١.٧٠ / ٢.٥٤ / ٢.٨٤ مم).</span></div>
+        <div><b>0.13</b><span>تخانة البوليستر (mylar) اللي البلاتة متلزقة عليه، بالمليمتر (٠.٠٠٥ بوصة).</span></div>
+        <div><b>distortion %</b><span>معامل القياس اللي بتدخله في السوفتوير (مثال ٩٦.٠٧٥).</span></div>
+        <div><b>reduction %</b><span>نسبة التقصير (مثال ٣.٩٢٥).</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">٣</span> قيم قياسية</h2>
+      <div class="ref-table">
+        <div class="rt"><b>أقل حجم خط</b><span>موجب ٤ pt سانس / ٦ pt سيريف · سالب ٦ pt سانس / ٨ pt سيريف (FTA، ماكينات ضيقة)</span></div>
+        <div class="rt"><b>أقل تخانة خط</b><span>موجب ٠.١٣ مم · سالب ٠.٢٤٥ مم على الورق، و٠.١٠ / ٠.٢٠ على الفليم (FTA)</span></div>
+        <div class="rt"><b>الترابنغ</b><span>tolerance للماكينات الضيقة ٠.٠١٥٦ بوصة = ٠.٤ مم (FTA) · الممارسة ٠.١ إلى ٠.٢ مم</span></div>
+        <div class="rt"><b>نص الليبل (أدوية)</b><span>٧ pt أو حرف صغير ١.٤ مم، ومسافة ٣ مم بين السطور (توجيه المفوضية الأوروبية)</span></div>
+        <div class="rt"><b>النشرة</b><span>٩ pt (المفوضية الأوروبية)</span></div>
+        <div class="rt"><b>EAN-13</b><span>X = ٠.٣٣ مم عند ١٠٠٪ · أقل تكبير ٨٠٪ · quiet zone ١١/٧ module · جودة ١.٥ (GS1 / ISO 15416)</span></div>
+        <div class="rt"><b>GS1 DataMatrix</b><span>X هدف ٠.٤٩٥ مم (٠.٣٩٦ إلى ٠.٩٩) · quiet zone بعرض X من الأربع جهات · جودة ١.٥ (GS1 / ISO 15415)</span></div>
+        <div class="rt"><b>بار ويدث ريديوشن</b><span>−٤٠ ميكرون، و−٥٠ في اتجاه الريبیت (سبيك مصانع)</span></div>
+        <div class="rt"><b>الجاب</b><span>٥ مم قياسي عند مصانع كتير · الحد الأدنى الموصى بيه ٣ مم</span></div>
+        <div class="rt"><b>الماتريكس</b><span>١.٥ مم على الأقل من كل ناحية (٣ مم الإجمالي)</span></div>
+        <div class="rt"><b>الـ bleed</b><span>٢.٥ مم من كل ناحية (٥ مم الإجمالي) — ممارسة مصانع الليبل</span></div>
+        <div class="rt"><b>تخانة البلاتة</b><span>١.١٤ و١.٧ مم شائعة في الليبل (٠.٠٦٧ بوصة = ١.٧ مم)</span></div>
+        <div class="rt"><b>الشاشة</b><span>١٥٠ إلى ١٧٥ lpi قياسي في الليبل، وممكن توصل ٢٠٠</span></div>
+        <div class="rt"><b>معيار ضبط العملية</b><span>ISO 12647-6 للفليكسو</span></div>
+      </div>
+      <p class="sub" style="margin-top:12px">الأرقام اللي مكتوب جنبها معيار أو FTA أو GS1 أو المفوضية هي من مصادر منشورة. اللي مكتوب جنبها "سبيك مصانع" أو "ممارسة" هي عرف شائع، وقولها كده.</p>
+    </section>
+  </div>
 
   <footer>
     <p>قيمة K بتاعة كل تخانة جاية من الجدول المحفوظ في التطبيق (القيم اللي بتستخدمها إنت). الخيار اليدوي بيحسبها من الصيغة اللي تحت، حيث t هي التخانة بالمليمتر. الفرق بين الاتنين بسيط في التخانات الكبيرة وبيبان أكتر في ١.١٤ مم، فلو الشغل على تخانة معينة استخدم رقم الجدول بتاعها.</p>
@@ -436,6 +663,22 @@
   window.addEventListener("resize", function(){ draw(calc()); });
 
   render();
+
+  function setView(v){
+    var map = { calc: ".view-calc", lessons: ".view-lessons", ref: ".view-ref" };
+    Object.keys(map).forEach(function(k){
+      document.querySelectorAll(map[k]).forEach(function(el){ el.style.display = (k === v) ? "" : "none"; });
+    });
+    document.querySelectorAll(".tabs a").forEach(function(a){
+      a.classList.toggle("on", a.getAttribute("data-tab") === v);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".tabs a").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); var v = a.getAttribute("data-tab"); history.replaceState(null, "", "#" + v); setView(v); });
+  });
+  var start = (location.hash || "#calc").replace("#", "");
+  setView(["calc","lessons","ref"].indexOf(start) >= 0 ? start : "calc");
 
   if ("serviceWorker" in navigator){
     window.addEventListener("load", function(){
