@@ -176,9 +176,10 @@
     </div>
     <div id="alerts"></div>
     <div class="actions">
-      <button id="copyDist" type="button">نسخ نسبة الدستورشن</button>
+      <button id="copyDist" type="button">نسخ معامل القياس</button>
       <button id="copyAll" class="ghost" type="button">نسخ كل النتائج</button>
     </div>
+    <p class="hint" style="margin-top:8px">الزرار بينسخ <b>معامل القياس</b> (مثال 96.075)، مش نسبة التقصير (3.925). لو السوفتوير بيطلب نسبة تقصير، خد الرقم الصغير اللي تحت النتيجة.</p>
   </section>
 
   <section class="card">
@@ -192,7 +193,7 @@
   </section>
 
   <footer>
-    <p>قيمة K بتاعة كل تخانة جاية من جدول مورد البلاتة اللي بتشتغل بيه. الخيار اليدوي بيحسبها من الصيغة اللي تحت، حيث t هي التخانة بالمليمتر. الفرق بين الاتنين بسيط في التخانات الكبيرة وبيبان أكتر في ١.١٤ مم، فلو الشغل على تخانة معينة استخدم رقم الجدول بتاعها.</p>
+    <p>قيمة K بتاعة كل تخانة جاية من الجدول المحفوظ في التطبيق (القيم اللي بتستخدمها إنت). الخيار اليدوي بيحسبها من الصيغة اللي تحت، حيث t هي التخانة بالمليمتر. الفرق بين الاتنين بسيط في التخانات الكبيرة وبيبان أكتر في ١.١٤ مم، فلو الشغل على تخانة معينة استخدم رقم الجدول بتاعها.</p>
     <code>K (يدوي) = 2 × 3.14159 × (t − 0.13)</code>
     <code>around = floor(repeat ÷ (height + gap around))</code>
     <code>across = floor((max width + gap across) ÷ (label width + gap across))</code>
@@ -282,7 +283,7 @@
     $("oTotal").textContent = r.total > 0 ? r.total : "—";
 
     $("oDistLen").innerHTML = fmt(r.distLen, 2) + "<small>مم</small>";
-    $("oK").textContent = "K = " + fmt(r.k.k, 2) + (r.k.source === "table" ? " (جدول المورد)" : " (من الصيغة)");
+    $("oK").textContent = "K = " + fmt(r.k.k, 2) + (r.k.source === "table" ? " (جدولك)" : " (من الصيغة)");
 
     $("oIdealGap").innerHTML = isFinite(r.idealGap) ? fmt(r.idealGap, 2) + "<small>مم</small>" : "—";
 
@@ -408,7 +409,7 @@
   $("copyDist").addEventListener("click", function(){
     var r = render();
     if (!isFinite(r.dist)) { toast("اكمل المدخلات الأول"); return; }
-    copy(r.dist.toFixed(3), "تم نسخ " + r.dist.toFixed(3) + "%");
+    copy(r.dist.toFixed(3), "تم نسخ معامل القياس " + r.dist.toFixed(3));
   });
 
   $("copyAll").addEventListener("click", function(){
