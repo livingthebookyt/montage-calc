@@ -486,6 +486,18 @@ artwork length = 252 × 0.9608 = 242.1 mm</code>
   }
 
   function render(){
+    var repeatRaw = (($("repeat").value || "") + "").trim();
+    if (!repeatRaw){
+      $("oDist").innerHTML = "—"; $("oDistNote").textContent = "—";
+      $("oMont").innerHTML = "—<small>مم</small>"; $("oMontNote").textContent = "—";
+      $("oAround").textContent = "—"; $("oAcross").textContent = "—";
+      $("oWidth").innerHTML = "—<small>مم</small>"; $("oWidthNote").textContent = "—";
+      $("oTotal").textContent = "—"; $("oDistLen").innerHTML = "—<small>مم</small>";
+      $("oIdealGap").innerHTML = "—"; $("oK").textContent = "K = —";
+      $("alerts").innerHTML = '<div class="warn">خانة طول الريبیت فاضية. اكتب طول الريبیت بالمليمتر، وبعدها الحساب هيشتغل.</div>';
+      draw({repeat:0, pitch:0, around:0, across:0, montageW:0, montageLen:0, diff:0});
+      return {repeat:0};
+    }
     var r = calc();
     $("manualWrap").style.display = $("plate").value === "manual" ? "" : "none";
 
